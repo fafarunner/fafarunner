@@ -14,6 +14,7 @@ workspace:
   - modules/basic/logger
   - modules/basic/shared
   - modules/basic/theme
+  - modules/basic/tray
   - modules/basic/url_strategy
 
   # ui
