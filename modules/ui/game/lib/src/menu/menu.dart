@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:app/app.dart';
 import 'package:bonfire/bonfire.dart' hide Timer;
@@ -13,14 +13,12 @@ import 'package:l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import 'package:shared/shared.dart';
 import 'package:theme/theme.dart';
-import 'package:tray_manager/tray_manager.dart' as tray;
 
 import '../../game.dart';
 import '../game/game.dart';
 import '../util/custom_sprite_animation_widget.dart';
 import '../util/dialogs.dart';
 import '../util/enemy_sprite_sheet.dart';
-import '../util/exit_app.dart';
 import '../util/player_sprite_sheet.dart';
 import '../util/navigator_util.dart';
 import '../widgets/custom_radio.dart';
@@ -34,7 +32,7 @@ class Menu extends StatefulWidget {
   State<Menu> createState() => _MenuState();
 }
 
-class _MenuState extends State<Menu> with tray.TrayListener {
+class _MenuState extends State<Menu> {
   bool showSplash = true;
   int currentPosition = 0;
   Timer? _timer;
@@ -47,19 +45,7 @@ class _MenuState extends State<Menu> with tray.TrayListener {
   ];
 
   @override
-  void initState() {
-    tray.trayManager.addListener(this);
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timestamp) {
-      if (isDesktop) {
-        initTrayMenu();
-      }
-    });
-  }
-
-  @override
   void dispose() {
-    tray.trayManager.removeListener(this);
     Sounds.stopBackgroundSound();
     _timer?.cancel();
     super.dispose();
@@ -291,37 +277,6 @@ class _MenuState extends State<Menu> with tray.TrayListener {
       await launchUrlString(url);
     } else {
       throw Exception('Could not launch $url');
-    }
-  }
-
-  Future<void> initTrayMenu() async {
-    final t = Translations.of(context);
-    await tray.trayManager.setIcon(
-      isWindows ? Assets.trayIcon : Assets.trayLogo.keyName,
-    );
-    final menu = tray.Menu(
-      items: [
-        tray.MenuItem(key: Menus.settings.name, label: t.tray.settings),
-        tray.MenuItem.separator(),
-        tray.MenuItem(key: Menus.exit.name, label: t.tray.exit),
-      ],
-    );
-    await tray.trayManager.setContextMenu(menu);
-  }
-
-  @override
-  void onTrayIconMouseDown() {
-    tray.trayManager.popUpContextMenu();
-  }
-
-  @override
-  void onTrayMenuItemClick(tray.MenuItem menuItem) {
-    if (menuItem.key == Menus.settings.name) {
-      final provider = context.read<SettingsProvider>();
-      final useJoystick = provider.useJoystick;
-      Dialogs.showSettingsModal(shortKeyShown: !useJoystick);
-    } else if (menuItem.key == Menus.exit.name) {
-      exitApp();
     }
   }
 }

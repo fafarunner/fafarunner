@@ -1,0 +1,1 @@
+enum Menus { settings, exit }

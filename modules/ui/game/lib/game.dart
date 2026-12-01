@@ -9,3 +9,4 @@ export 'src/enums/enums.dart';
 export 'src/menu/menu.dart';
 export 'src/util/sounds.dart';
 export 'src/util/sp_util.dart';
+export 'src/util/tray_actions.dart';
