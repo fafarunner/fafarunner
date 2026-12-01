@@ -3,14 +3,14 @@ description: game module.
 publish_to: none
 
 environment:
-  sdk: '>=3.14.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'
 
 resolution: workspace
 
 # Add regular dependencies here.
 dependencies:
   audioplayers: 6.8.1
-  bonfire: 4.0.0-beta.5
+  bonfire: ^4.0.0-beta.5
   bot_toast: ^4.1.3
   flame_audio: 2.12.1
   flame_splash_screen: 0.3.1+3
