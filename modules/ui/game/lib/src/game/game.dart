@@ -7,7 +7,6 @@ import 'package:l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import 'package:shared/shared.dart';
 import 'package:theme/theme.dart';
-import 'package:tray_manager/tray_manager.dart' as tray;
 
 import '../constants/constants.dart';
 import '../decoration/barrel.dart';
@@ -26,11 +25,9 @@ import '../npc/wizard_npc.dart';
 import '../player/knight.dart';
 import '../providers/providers.dart';
 import '../util/dialogs.dart';
-import '../util/exit_app.dart';
 import '../util/sounds.dart';
 import '../widgets/game_controller.dart';
 import '../../gen/assets.gen.dart';
-import '../enums/enums.dart';
 import '../reader/custom_tiled_asset_reader.dart';
 
 class Game extends StatefulWidget {
@@ -41,28 +38,21 @@ class Game extends StatefulWidget {
 }
 
 class _GameState extends State<Game>
-    with TickerProviderStateMixin, tray.TrayListener {
+    with TickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
   void initState() {
-    tray.trayManager.addListener(this);
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 300),
     );
     Sounds.playBackgroundSound();
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timestamp) {
-      if (isDesktop) {
-        initTrayMenu();
-      }
-    });
   }
 
   @override
   void dispose() {
-    tray.trayManager.removeListener(this);
     _controller.dispose();
     Sounds.stopBackgroundSound();
     super.dispose();
@@ -209,34 +199,5 @@ class _GameState extends State<Game>
     }
 
     return child;
-  }
-
-  Future<void> initTrayMenu() async {
-    final t = Translations.of(context);
-    await tray.trayManager.setIcon(
-      isWindows ? Assets.trayIcon : Assets.trayLogo.keyName,
-    );
-    final menu = tray.Menu(
-      items: [
-        tray.MenuItem(key: Menus.settings.name, label: t.tray.settings),
-        tray.MenuItem.separator(),
-        tray.MenuItem(key: Menus.exit.name, label: t.tray.exit),
-      ],
-    );
-    await tray.trayManager.setContextMenu(menu);
-  }
-
-  @override
-  void onTrayIconMouseDown() {
-    tray.trayManager.popUpContextMenu();
-  }
-
-  @override
-  void onTrayMenuItemClick(tray.MenuItem menuItem) {
-    if (menuItem.key == Menus.settings.name) {
-      Dialogs.showSettingsModal(shortKeyShown: false);
-    } else if (menuItem.key == Menus.exit.name) {
-      exitApp();
-    }
   }
 }

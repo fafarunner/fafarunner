@@ -12,5 +12,6 @@ key.properties
 **/*.keystore
 **/*.jks
 
-.kotlin
-.cxx
+.kotlin/
+.cxx/
+build/

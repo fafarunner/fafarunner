@@ -9,6 +9,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - lib/**/*.g.dart
+    - build/**
 
 # For more information about the core and recommended set of lints, see
 # https://dart.dev/go/core-lints

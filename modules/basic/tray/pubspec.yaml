@@ -9,7 +9,12 @@ resolution: workspace
 
 # Add regular dependencies here.
 dependencies:
-  tray_manager: ^0.8
+  app: any
+  flutter:
+    sdk: flutter
+  l10n: any
+  shared: any
+  tray_manager: ^0.9.1
 
 dev_dependencies:
   flutter_lints: ^6.0.0
