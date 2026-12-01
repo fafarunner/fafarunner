@@ -37,8 +37,7 @@ class Game extends StatefulWidget {
   State<Game> createState() => _GameState();
 }
 
-class _GameState extends State<Game>
-    with TickerProviderStateMixin {
+class _GameState extends State<Game> with TickerProviderStateMixin {
   late AnimationController _controller;
 
   @override

@@ -179,43 +179,45 @@ class _SettingsModalState extends State<SettingsModal> {
                                     // ),
                                     controller: groupButtonController,
                                     buttons: buttons,
-                                    buttonIndexedBuilder: (selected, index, context) {
-                                      return GestureDetector(
-                                        onTap: () {
-                                          printErrorLog(
-                                            'index: $index, selected: $selected',
-                                          );
-                                          final keyboardDirectionalKey =
-                                              keyboardDirectionalKeys.elementAt(
+                                    buttonIndexedBuilder:
+                                        (selected, index, context) {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              printErrorLog(
+                                                'index: $index, selected: $selected',
+                                              );
+                                              final keyboardDirectionalKey =
+                                                  keyboardDirectionalKeys
+                                                      .elementAt(index);
+                                              if (keyboardDirectionalKey
+                                                      .contain(attackKey) ||
+                                                  keyboardDirectionalKey
+                                                      .contain(fireKey)) {
+                                                BotToast.showText(
+                                                  text:
+                                                      t.settings.shortcutsUsed,
+                                                );
+                                                return;
+                                              }
+
+                                              provider.setDirectionalKeys(
                                                 index,
                                               );
-                                          if (keyboardDirectionalKey.contain(
-                                                attackKey,
-                                              ) ||
-                                              keyboardDirectionalKey.contain(
-                                                fireKey,
-                                              )) {
-                                            BotToast.showText(
-                                              text: t.settings.shortcutsUsed,
-                                            );
-                                            return;
-                                          }
-
-                                          provider.setDirectionalKeys(index);
+                                            },
+                                            behavior: HitTestBehavior.opaque,
+                                            child: HelpDirectionalKeys(
+                                              // label:
+                                              //     buttons.elementAt(index).directionalKeys.name,
+                                              directionalKeys: buttons
+                                                  .elementAt(index)
+                                                  .keyboardDirectionalKeys,
+                                              labelColor:
+                                                  index == directionalKeys
+                                                  ? FRColors.primaryColor
+                                                  : null,
+                                            ),
+                                          );
                                         },
-                                        behavior: HitTestBehavior.opaque,
-                                        child: HelpDirectionalKeys(
-                                          // label:
-                                          //     buttons.elementAt(index).directionalKeys.name,
-                                          directionalKeys: buttons
-                                              .elementAt(index)
-                                              .keyboardDirectionalKeys,
-                                          labelColor: index == directionalKeys
-                                              ? FRColors.primaryColor
-                                              : null,
-                                        ),
-                                      );
-                                    },
                                     // child: HotKeyVirtualView(hotKey: attackKey),
                                   ),
                                 ),
@@ -307,9 +309,9 @@ class _SettingsModalState extends State<SettingsModal> {
                                       activeColor: FRColors.primaryColor,
                                       onToggle: (value) async {
                                         final isDark =
-                                            Theme.of(
-                                              context,
-                                            ).colorScheme.brightness ==
+                                            Theme.of(context)
+                                                .colorScheme
+                                                .brightness ==
                                             Brightness.dark;
                                         final currentMode = isDark
                                             ? ThemeMode.dark

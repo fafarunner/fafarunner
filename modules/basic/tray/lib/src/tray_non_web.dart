@@ -24,10 +24,7 @@ final kDefaultTooltip = t.appName;
 class TrayController extends ChangeNotifier with TrayListener {
   /// [autoCreate] false leaves the tray alone, for rendering the window in a
   /// test, where there is no native library to call.
-  TrayController({
-    bool autoCreate = true,
-    this.actions,
-  }) {
+  TrayController({bool autoCreate = true, this.actions}) {
     if (isDesktop) {
       trayManager.addListener(this);
       if (autoCreate) create();
