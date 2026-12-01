@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import 'package:bonfire/bonfire.dart';
 import 'package:l10n/l10n.dart';

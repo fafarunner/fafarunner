@@ -22,14 +22,14 @@ workspace:
 
 dependencies:
   app: any
+  cupertino_ui: ^1.1.7
   flutter:
-    sdk: flutter
-  flutter_localizations:
     sdk: flutter
   flutter_native_splash: ^2.4.8
   game: any
   l10n: any
   logger: any
+  material_ui: ^1.12.0
   sentry_flutter: ^10.7.0
   sentry_logging: ^10.7.0
   shared: any

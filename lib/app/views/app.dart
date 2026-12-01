@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:app/app.dart';
 import 'package:bot_toast/bot_toast.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:game/game.dart';
 import 'package:l10n/l10n.dart';
 import 'package:provider/provider.dart';
@@ -20,6 +20,7 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
+  final botToastBuilder = BotToastInit();
   final TrayController _controller = TrayController();
 
   @override
@@ -56,7 +57,12 @@ class _AppState extends State<App> {
         BotToastNavigatorObserver(),
         if (AppEnv.sentryEnabled) SentryNavigatorObserver(),
       ],
-      builder: BotToastInit(),
+      builder: (BuildContext context, Widget? child) {
+        child = botToastBuilder(context, child);
+        child = MaterialUiCompatibilityBridge(child: child);
+        child = CupertinoUiCompatibilityBridge(child: child);
+        return child;
+      },
       home: child,
     );
   }

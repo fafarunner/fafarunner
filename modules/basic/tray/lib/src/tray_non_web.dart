@@ -2,7 +2,6 @@
 // ignore_for_file: deprecated_member_use, deprecated_member_use_from_same_package
 
 import 'dart:async';
-import 'dart:io';
 
 import 'package:app/app.dart';
 import 'package:flutter/widgets.dart';
@@ -10,11 +9,11 @@ import 'package:l10n/l10n.dart';
 import 'package:shared/shared.dart';
 import 'package:tray_manager/legacy.dart';
 
+import '../gen/assets.gen.dart';
 import 'enums.dart';
 
-const kGlyphIcon = 'logo/tray-logo.png';
-const kColourIcon = 'logo/tray-logo.png';
-const kDefaultTooltip = 'FaFa Runner';
+final kColourIcon = Assets.logo.trayLogo.keyName;
+final kDefaultTooltip = t.appName;
 
 /// Every `trayManager` call the example makes, in one place.
 ///
@@ -32,8 +31,8 @@ class TrayController extends ChangeNotifier with TrayListener {
   }
 
   bool created = false;
-  String iconPath = kGlyphIcon;
-  bool isTemplate = Platform.isMacOS;
+  String iconPath = kColourIcon;
+  bool isTemplate = false;
   int iconSize = 18;
   TrayIconPosition iconPosition = TrayIconPosition.left;
   String title = '';
@@ -45,16 +44,16 @@ class TrayController extends ChangeNotifier with TrayListener {
   final List<String> log = <String>[];
 
   /// Windows tray icons have no title; `setTitle` is accepted and ignored.
-  static bool get titleSupported => !Platform.isWindows;
+  static bool get titleSupported => !isWindows;
 
   /// Template images, icon sizes and icon positions are macOS concepts.
-  static bool get iconLayoutSupported => Platform.isMacOS;
+  static bool get iconLayoutSupported => isMacOS;
 
   /// A Linux tray icon is drawn by the shell: it has no bounds to ask for and
   /// only the shell can open its menu.
-  static bool get boundsSupported => !Platform.isLinux;
+  static bool get boundsSupported => !isLinux;
 
-  static bool get popUpSupported => !Platform.isLinux;
+  static bool get popUpSupported => !isLinux;
 
   // ---------------------------------------------------------------------
   // Lifecycle

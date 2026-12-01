@@ -1,5 +1,5 @@
 import 'package:bonfire/bonfire.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import 'package:theme/theme.dart';
