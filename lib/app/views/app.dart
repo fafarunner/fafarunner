@@ -21,7 +21,9 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   final botToastBuilder = BotToastInit();
-  final TrayController _controller = TrayController();
+  final TrayController _controller = TrayController(
+    actions: GameTrayActions(),
+  );
 
   @override
   void dispose() {

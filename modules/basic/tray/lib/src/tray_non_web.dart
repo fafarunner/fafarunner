@@ -11,6 +11,7 @@ import 'package:tray_manager/legacy.dart';
 
 import '../gen/assets.gen.dart';
 import 'enums.dart';
+import 'tray_actions.dart';
 
 final kColourIcon = Assets.logo.trayLogo.keyName;
 final kDefaultTooltip = t.appName;
@@ -23,12 +24,18 @@ final kDefaultTooltip = t.appName;
 class TrayController extends ChangeNotifier with TrayListener {
   /// [autoCreate] false leaves the tray alone, for rendering the window in a
   /// test, where there is no native library to call.
-  TrayController({bool autoCreate = true}) {
+  TrayController({
+    bool autoCreate = true,
+    this.actions,
+  }) {
     if (isDesktop) {
       trayManager.addListener(this);
       if (autoCreate) create();
     }
   }
+
+  /// 托盘菜单动作的扩展点，由接入托盘的上层模块注入。
+  final TrayMenuActions? actions;
 
   bool created = false;
   String iconPath = kColourIcon;
@@ -184,7 +191,7 @@ class TrayController extends ChangeNotifier with TrayListener {
     _event('onTrayMenuItemClick  ${menuItem.key}');
 
     if (menuItem.key == Menus.settings.name) {
-      // Dialogs.showSettingsModal(shortKeyShown: false);
+      actions?.openSettings();
     } else if (menuItem.key == Menus.exit.name) {
       exitApp();
     }

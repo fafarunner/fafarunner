@@ -4,6 +4,8 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'tray_actions.dart';
+
 /// Every `trayManager` call the app makes, in one place.
 ///
 /// The compatibility API has no getters, so the controller remembers what it
@@ -12,5 +14,5 @@ import 'package:flutter/widgets.dart';
 class TrayController extends ChangeNotifier {
   /// [autoCreate] false leaves the tray alone, for rendering the window in a
   /// test, where there is no native library to call.
-  TrayController({bool autoCreate = true});
+  TrayController({bool autoCreate = true, TrayMenuActions? actions});
 }
