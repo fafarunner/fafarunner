@@ -322,7 +322,7 @@ jobs:
 
   ios:
     name: Create ios
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -427,7 +427,7 @@ jobs:
 
   macos-dmg:
     name: Create macos dmg
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -545,7 +545,7 @@ jobs:
 
   macos-pkg:
     name: Create macos pkg
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -682,7 +682,7 @@ jobs:
 
   macos-appstore:
     name: Create macos appstore
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -813,7 +813,7 @@ jobs:
 
   macos-zip:
     name: Create macos zip
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
