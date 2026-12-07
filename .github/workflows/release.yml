@@ -988,7 +988,9 @@ jobs:
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        run: |
+          curl -fsSL https://fastforge.dev/install.sh | sh
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -1069,7 +1071,9 @@ jobs:
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        run: |
+          curl -fsSL https://fastforge.dev/install.sh | sh
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -1155,7 +1159,9 @@ jobs:
           ENV_PROD_BASE64: ${{ secrets.ENV_PROD_BASE64 }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        run: |
+          curl -fsSL https://fastforge.dev/install.sh | sh
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -1254,7 +1260,9 @@ jobs:
         run: yq -i '.build_arch = "aarch64"' linux/packaging/rpm/make_config.yaml
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        run: |
+          curl -fsSL https://fastforge.dev/install.sh | sh
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -1664,7 +1672,10 @@ jobs:
           WINDOWS_PUBLISHER_NAME: ${{ secrets.WINDOWS_PUBLISHER_NAME }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        shell: pwsh
+        run: |
+          iwr https://fastforge.dev/install.ps1 | iex
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -1808,7 +1819,10 @@ jobs:
           Rename-Item -Path $sourcePath -NewName $destinationPath
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        shell: pwsh
+        run: |
+          iwr https://fastforge.dev/install.ps1 | iex
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -2176,7 +2190,10 @@ jobs:
           WINDOWS_PUBLISHER_NAME: ${{ secrets.WINDOWS_PUBLISHER_NAME }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        shell: pwsh
+        run: |
+          iwr https://fastforge.dev/install.ps1 | iex
+          fastforge --version
 
       - name: Install flutter dependencies
         run: flutter pub get
@@ -2306,7 +2323,10 @@ jobs:
           WINDOWS_PUBLISHER_NAME: ${{ secrets.WINDOWS_PUBLISHER_NAME }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        shell: pwsh
+        run: |
+          iwr https://fastforge.dev/install.ps1 | iex
+          fastforge --version
 
       - name: Install flutter dependencies
         run: flutter pub get
@@ -2395,7 +2415,10 @@ jobs:
         run: Copy-Item -Path "$pwd\macos\packaging\base\eula.rtf" -Destination "$pwd\windows\LICENSE.rtf" -Force
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        shell: pwsh
+        run: |
+          iwr https://fastforge.dev/install.ps1 | iex
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -2476,7 +2499,10 @@ jobs:
         run: Copy-Item -Path "$pwd\macos\packaging\base\eula.rtf" -Destination "$pwd\windows\LICENSE.rtf" -Force
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        shell: pwsh
+        run: |
+          iwr https://fastforge.dev/install.ps1 | iex
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get

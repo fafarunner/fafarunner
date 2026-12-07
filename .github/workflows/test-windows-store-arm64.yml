@@ -78,7 +78,10 @@ jobs:
           WINDOWS_PUBLISHER_NAME: ${{ secrets.WINDOWS_PUBLISHER_NAME }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        shell: pwsh
+        run: |
+          iwr https://fastforge.dev/install.ps1 | iex
+          fastforge --version
 
       - name: Install flutter dependencies
         run: flutter pub get

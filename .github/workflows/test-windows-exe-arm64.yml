@@ -81,7 +81,10 @@ jobs:
           Rename-Item -Path $sourcePath -NewName $destinationPath
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        shell: pwsh
+        run: |
+          iwr https://fastforge.dev/install.ps1 | iex
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get

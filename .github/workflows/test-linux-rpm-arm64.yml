@@ -71,7 +71,9 @@ jobs:
         run: yq -i '.build_arch = "aarch64"' linux/packaging/rpm/make_config.yaml
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        run: |
+          curl -fsSL https://fastforge.dev/install.sh | sh
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
