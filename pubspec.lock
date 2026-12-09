@@ -386,18 +386,18 @@ packages:
     dependency: transitive
     description:
       name: flutter_gen_core
-      sha256: "8ccb1f809642b34eb4857d8d7c4e5b41430a8cba8206177aae2ffe9d72b5eef3"
+      sha256: "9c678209d16197741523b31040d5f774c84ff896f19fe2d8b2fea69b0526503b"
       url: "https://pub.dev"
     source: hosted
-    version: "5.15.0"
+    version: "5.15.1"
   flutter_gen_runner:
     dependency: transitive
     description:
       name: flutter_gen_runner
-      sha256: "2b0fff517a75a14ed2eff749c1da2d6b8b568e542ad2b1c967356669a4c29bb2"
+      sha256: e87140908afdeebbfa8aab8c9a0f036676f4d474f3e0a819ccc5a5e8db0e4469
       url: "https://pub.dev"
     source: hosted
-    version: "5.15.0"
+    version: "5.15.1"
   flutter_lints:
     dependency: "direct dev"
     description:
