@@ -22,7 +22,7 @@ workspace:
 
 dependencies:
   app: any
-  cupertino_ui: ^1.1.7
+  cupertino_ui: ^1.1.8
   flutter:
     sdk: flutter
   flutter_native_splash: ^2.4.8
