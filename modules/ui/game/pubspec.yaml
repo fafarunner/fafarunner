@@ -20,7 +20,7 @@ dependencies:
   flutter_switch: ^0.3.2
   gap: ^3.1.0
   group_button: ^5.3.4
-  material_ui: ^1.12.0
+  material_ui: ^1.13.0
   provider: ^6.1.5+1
   shared: any
   shared_preferences: ^2.5.6
