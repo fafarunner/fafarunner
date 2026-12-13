@@ -23,7 +23,7 @@ permissions:
 
 env:
   flutter-channel: 'stable'
-  flutter-version: '3.50.1'
+  flutter-version: '3.50.3'
 
 jobs:
   create-release:
@@ -322,7 +322,7 @@ jobs:
 
   ios:
     name: Create ios
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -427,7 +427,7 @@ jobs:
 
   macos-dmg:
     name: Create macos dmg
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -545,7 +545,7 @@ jobs:
 
   macos-pkg:
     name: Create macos pkg
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -682,7 +682,7 @@ jobs:
 
   macos-appstore:
     name: Create macos appstore
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -813,7 +813,7 @@ jobs:
 
   macos-zip:
     name: Create macos zip
-    runs-on: macos-26
+    runs-on: xcode-27
     needs:
       - create-release
     steps:
@@ -1619,6 +1619,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -1650,7 +1654,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -1786,7 +1790,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -1898,6 +1902,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -2130,6 +2138,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -2154,7 +2166,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -2287,7 +2299,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
@@ -2391,6 +2403,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2

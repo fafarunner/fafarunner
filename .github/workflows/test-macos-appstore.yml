@@ -10,7 +10,7 @@ permissions:
 jobs:
   appstore:
     name: Create macos appstore
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
         with:
@@ -20,7 +20,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.50.1'
+          flutter-version: '3.50.3'
 
       - name: Flutter doctor -v
         run: flutter doctor -v

@@ -48,7 +48,7 @@ jobs:
 
       - name: Install yq
         shell: pwsh
-        run: choco install yq --no-progress
+        run: choco install yq -y --no-progress
 
       - name: Update config
         shell: pwsh
