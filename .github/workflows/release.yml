@@ -1611,6 +1611,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -1885,6 +1889,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -2115,6 +2123,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -2371,6 +2383,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip -y --no-progress
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
