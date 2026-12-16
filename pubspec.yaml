@@ -29,9 +29,9 @@ dependencies:
   game: any
   l10n: any
   logger: any
-  material_ui: ^1.13.0
-  sentry_flutter: ^10.7.0
-  sentry_logging: ^10.7.0
+  material_ui: ^1.14.0
+  sentry_flutter: ^10.8.0
+  sentry_logging: ^10.8.0
   shared: any
   theme: any
   url_strategy: any

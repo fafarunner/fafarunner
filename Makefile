@@ -17,7 +17,7 @@ format: ##
 
 clean: ## Cleans the environment
 	echo "╠ Cleaning the project..."
-	fvm flutter clean
+	fvm flutter clean --include-xcode-workspace
 	echo "╠ Installing dependencies..."
 	make get
 
