@@ -52,7 +52,9 @@ jobs:
           ENV_KEY: ${{ secrets.ENV_STG_BASE64 }}
 
       - name: Install fastforge
-        run: dart pub global activate fastforge
+        run: |
+          curl -fsSL https://fastforge.dev/install.sh | sh
+          fastforge --version
 
       - name: Install Flutter dependencies
         run: flutter pub get
