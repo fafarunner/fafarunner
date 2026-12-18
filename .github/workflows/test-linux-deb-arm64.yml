@@ -18,7 +18,11 @@ jobs:
 
       - name: Install dependencies for Linux
         run: |
-          sudo apt-get update -y && sudo apt-get upgrade -y
+          # https://github.com/getsentry/sentry-dart/issues/2504
+          # https://github.com/actions/runner-images/issues/15550#issuecomment-7836374228
+          sudo apt-mark hold firefox
+          sudo apt-get update
+          sudo apt-get upgrade -y
           sudo apt-get install -y curl libcurl4-openssl-dev git unzip xz-utils zip libglu1-mesa
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
 
