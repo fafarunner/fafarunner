@@ -3,7 +3,7 @@
 package = "./netlify/netlify-plugin-flutter"
 
   [plugins.inputs]
-  channel = "3.50.3"
+  channel = "3.50.4"
 
 [build]
 

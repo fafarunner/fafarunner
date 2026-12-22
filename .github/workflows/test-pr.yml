@@ -40,7 +40,7 @@ jobs:
         id: flutter-action
         with:
           channel: 'stable'
-          flutter-version: '3.50.3'
+          flutter-version: '3.50.4'
 
       #      - name: Setup NDK
       #        uses: nttld/setup-ndk@v1
@@ -74,7 +74,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.50.3'
+          flutter-version: '3.50.4'
 
       - name: Flutter doctor -v
         run: flutter doctor -v
@@ -97,7 +97,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.50.3'
+          flutter-version: '3.50.4'
 
       - name: Flutter doctor -v
         run: flutter doctor -v
@@ -144,7 +144,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.50.3'
+          flutter-version: '3.50.4'
 
       - name: Flutter doctor -v
         run: flutter doctor -v
@@ -173,7 +173,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.50.3'
+          flutter-version: '3.50.4'
 
       - name: Flutter doctor -v
         run: flutter doctor -v
@@ -216,7 +216,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.50.3'
+          flutter-version: '3.50.4'
 
       - name: Flutter doctor -v
         run: flutter doctor -v
