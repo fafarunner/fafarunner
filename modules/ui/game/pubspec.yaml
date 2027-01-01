@@ -18,7 +18,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_switch: ^0.3.2
-  gap: ^3.1.0
+  gap: ^3.1.1
   group_button: ^5.3.4
   material_ui: ^1.14.0
   provider: ^6.1.6
